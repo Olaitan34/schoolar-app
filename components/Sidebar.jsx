@@ -48,9 +48,8 @@ export default function Sidebar({ isOpen, onClose }) {
 
       {/* Sidebar */}
       <aside
-        className={`fixed left-0 top-0 h-screen w-64 bg-slate-900/95 backdrop-blur-sm border-r border-slate-800 flex flex-col z-50 transform transition-transform duration-300 ease-in-out ${
-          isOpen ? 'translate-x-0' : '-translate-x-full'
-        } lg:translate-x-0`}
+        className={`fixed left-0 top-0 h-screen w-64 bg-slate-900/95 backdrop-blur-sm border-r border-slate-800 flex flex-col z-50 transform transition-transform duration-300 ease-in-out ${isOpen ? 'translate-x-0' : '-translate-x-full'
+          } lg:translate-x-0`}
         aria-label="Main navigation"
       >
         {/* Close Button (Mobile Only) */}
@@ -64,10 +63,10 @@ export default function Sidebar({ isOpen, onClose }) {
             <X className="w-5 h-5" />
           </button>
         </div>
-      {/* Logo */}
-      <div className="p-6 border-b border-slate-800">
-        <h1 className="text-2xl font-bold text-cyan-400">Schoolar</h1>
-      </div>
+        {/* Logo */}
+        <div className="p-6 border-b border-slate-800">
+          <h1 className="text-2xl font-bold text-cyan-400">Schoolar</h1>
+        </div>
 
         {/* Navigation */}
         <nav className="flex-1 p-4 space-y-2" aria-label="Main navigation">
@@ -78,11 +77,10 @@ export default function Sidebar({ isOpen, onClose }) {
               <button
                 key={item.id}
                 onClick={() => handleNavigation(item)}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:scale-105 focus:outline-none focus:ring-2 focus:ring-cyan-400 ${
-                  isActive
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:scale-105 focus:outline-none focus:ring-2 focus:ring-cyan-400 ${isActive
                     ? 'bg-slate-800/50 border-l-4 border-cyan-400 text-cyan-400'
                     : 'text-slate-300 hover:bg-slate-800/30 hover:text-cyan-400'
-                }`}
+                  }`}
                 aria-current={isActive ? 'page' : undefined}
               >
                 <Icon className="w-5 h-5" aria-hidden="true" />
@@ -92,33 +90,16 @@ export default function Sidebar({ isOpen, onClose }) {
           })}
         </nav>
 
-      {/* User Profile + Logout */}
-      <div className="p-4 border-t border-slate-800 space-y-3">
-        {user && (
-          <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-800/30 border border-slate-800 hover:border-cyan-500 transition-all hover:scale-105">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 to-emerald-400 flex items-center justify-center text-slate-900 font-bold">
-              {user.name?.charAt(0)?.toUpperCase() || '?'}
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-white truncate">{user.name || 'Guest'}</p>
-              <p className="text-xs text-slate-400 truncate">{user.school || 'No school set'}</p>
-              <div className="flex items-center gap-2 mt-1">
-                <Award className="w-3 h-3 text-emerald-400" />
-                <span className="text-xs text-emerald-400 font-semibold">{impactScore} Impact</span>
-                <span className="text-xs text-slate-500">•</span>
-                <span className="text-xs text-cyan-400">Level {level}</span>
-              </div>
-            </div>
-          </div>
-        )}
-        <button
-          onClick={handleLogout}
-          className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-slate-800 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-red-400 hover:border-red-500/60 transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400"
-        >
-          <LogOut className="w-4 h-4" />
-          {user ? 'Sign out' : 'Go to login'}
-        </button>
-      </div>
+        {/* Logout Button */}
+        <div className="p-4 border-t border-slate-800">
+          <button
+            onClick={handleLogout}
+            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-slate-800 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-red-400 hover:border-red-500/60 transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400"
+          >
+            <LogOut className="w-4 h-4" />
+            Sign out
+          </button>
+        </div>
       </aside>
     </>
   )

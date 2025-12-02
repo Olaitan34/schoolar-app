@@ -29,7 +29,7 @@ export default function AIMatchCard({ opportunity }) {
 
         <div className="flex items-center justify-between pt-4 border-t border-slate-800">
           <div className="text-xs text-slate-400">
-            Deadline: <span className="text-white font-medium">{new Date(opportunity.deadline).toLocaleDateString()}</span>
+            Deadline: <span className="text-white font-medium">{new Date(opportunity.deadline).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
           </div>
           <button className="px-4 py-2 bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-white text-sm font-medium rounded-lg transition-all hover:scale-105">
             View Details

@@ -7,11 +7,13 @@ export default function ProfileHero() {
   const { user, impactScore, level } = useAuthStore()
   const progressPercentage = ((impactScore - 1000) / (1500 - 1000)) * 100
 
+  if (!user) return null
+
   return (
     <div className="relative rounded-xl border border-slate-800 overflow-hidden">
       {/* Gradient Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/20 via-emerald-500/20 to-cyan-500/20" />
-      
+
       <div className="relative p-4 md:p-8">
         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 md:gap-0 mb-6">
           {/* Avatar and Info */}
@@ -36,7 +38,7 @@ export default function ProfileHero() {
           </div>
 
           {/* Share Button */}
-          <button 
+          <button
             className="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-800 bg-slate-900/50 backdrop-blur-sm text-slate-300 hover:border-cyan-500 hover:text-cyan-400 transition-all hover:scale-105 focus:outline-none focus:ring-2 focus:ring-cyan-400"
             aria-label="Share profile"
           >
